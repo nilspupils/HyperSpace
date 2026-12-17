@@ -261,8 +261,13 @@ int main(int argc, char** argv)
     }
     check(finite, "40 rapid prepare/release cycles at 44.1-192 kHz, block 64-2048, zero-size blocks: finite output");
 
-    // Editor open/close needs an X display.
-    if (std::getenv("DISPLAY") != nullptr) {
+    // Editor open/close needs a display: an X display on Linux, always present on Windows/macOS.
+#if defined(_WIN32) || defined(__APPLE__)
+    const bool hasDisplay = true;
+#else
+    const bool hasDisplay = std::getenv("DISPLAY") != nullptr;
+#endif
+    if (hasDisplay) {
         for (int rep = 0; rep < 3; ++rep) {
             std::unique_ptr<juce::AudioProcessorEditor> ed(plugin->createEditorAndMakeActive());
             check(ed != nullptr, "editor created");
