@@ -1,0 +1,19 @@
+{
+  "build": "1.0.0",
+  "seconds_per_case": 20,
+  "delay_memory_bytes_48k": 2857064,
+  "results": [
+    {"config": "default", "fs": 48000, "block": 64, "mean_us": 10.9916, "p95_us": 14.324, "max_us": 71.769, "rtf": 0.00824374, "retunes": 0},
+    {"config": "d4_maxdispersion_automation", "fs": 48000, "block": 64, "mean_us": 15.5229, "p95_us": 15.5, "max_us": 160.406, "rtf": 0.0116422, "retunes": 0},
+    {"config": "dual_engine_crossfade_worstcase", "fs": 48000, "block": 64, "mean_us": 20.6318, "p95_us": 21.108, "max_us": 73.103, "rtf": 0.0154738, "retunes": 69},
+    {"config": "default", "fs": 48000, "block": 256, "mean_us": 43.1944, "p95_us": 56.679, "max_us": 106.822, "rtf": 0.00809895, "retunes": 0},
+    {"config": "d4_maxdispersion_automation", "fs": 48000, "block": 256, "mean_us": 62.0979, "p95_us": 76.999, "max_us": 133.672, "rtf": 0.0116434, "retunes": 0},
+    {"config": "dual_engine_crossfade_worstcase", "fs": 48000, "block": 256, "mean_us": 82.4707, "p95_us": 98.676, "max_us": 139.973, "rtf": 0.0154633, "retunes": 68},
+    {"config": "default", "fs": 96000, "block": 64, "mean_us": 10.7915, "p95_us": 10.885, "max_us": 63.586, "rtf": 0.0161873, "retunes": 0},
+    {"config": "d4_maxdispersion_automation", "fs": 96000, "block": 64, "mean_us": 15.5757, "p95_us": 15.987, "max_us": 69.07, "rtf": 0.0233635, "retunes": 0},
+    {"config": "dual_engine_crossfade_worstcase", "fs": 96000, "block": 64, "mean_us": 20.6973, "p95_us": 21.294, "max_us": 283.032, "rtf": 0.031046, "retunes": 69},
+    {"config": "default", "fs": 96000, "block": 256, "mean_us": 42.996, "p95_us": 57.02, "max_us": 78.666, "rtf": 0.0161235, "retunes": 0},
+    {"config": "d4_maxdispersion_automation", "fs": 96000, "block": 256, "mean_us": 62.1693, "p95_us": 77.128, "max_us": 180.585, "rtf": 0.0233135, "retunes": 0},
+    {"config": "dual_engine_crossfade_worstcase", "fs": 96000, "block": 256, "mean_us": 82.7332, "p95_us": 99.616, "max_us": 174.748, "rtf": 0.031025, "retunes": 69}
+  ]
+}

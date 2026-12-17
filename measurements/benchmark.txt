@@ -1,0 +1,13 @@
+default                            fs= 48000 block=  64 mean=   10.99 us p95=   14.32 us max=   71.77 us RTF=0.0082 retunes=0
+d4_maxdispersion_automation        fs= 48000 block=  64 mean=   15.52 us p95=   15.50 us max=  160.41 us RTF=0.0116 retunes=0
+dual_engine_crossfade_worstcase    fs= 48000 block=  64 mean=   20.63 us p95=   21.11 us max=   73.10 us RTF=0.0155 retunes=69
+default                            fs= 48000 block= 256 mean=   43.19 us p95=   56.68 us max=  106.82 us RTF=0.0081 retunes=0
+d4_maxdispersion_automation        fs= 48000 block= 256 mean=   62.10 us p95=   77.00 us max=  133.67 us RTF=0.0116 retunes=0
+dual_engine_crossfade_worstcase    fs= 48000 block= 256 mean=   82.47 us p95=   98.68 us max=  139.97 us RTF=0.0155 retunes=68
+default                            fs= 96000 block=  64 mean=   10.79 us p95=   10.88 us max=   63.59 us RTF=0.0162 retunes=0
+d4_maxdispersion_automation        fs= 96000 block=  64 mean=   15.58 us p95=   15.99 us max=   69.07 us RTF=0.0234 retunes=0
+dual_engine_crossfade_worstcase    fs= 96000 block=  64 mean=   20.70 us p95=   21.29 us max=  283.03 us RTF=0.0310 retunes=69
+default                            fs= 96000 block= 256 mean=   43.00 us p95=   57.02 us max=   78.67 us RTF=0.0161 retunes=0
+d4_maxdispersion_automation        fs= 96000 block= 256 mean=   62.17 us p95=   77.13 us max=  180.59 us RTF=0.0233 retunes=0
+dual_engine_crossfade_worstcase    fs= 96000 block= 256 mean=   82.73 us p95=   99.62 us max=  174.75 us RTF=0.0310 retunes=69
+delay memory (2 engines) at 48 kHz: 2.86 MB

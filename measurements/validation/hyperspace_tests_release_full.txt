@@ -1,0 +1,182 @@
+[A01] DelayLine: exact delay for lengths 1/2/max, wraparound, reset
+[A01] PASSED (15 checks, 0 failures)
+[A02] AxisMixer: A^T A = I for D grid and random D (float, <= 2e-6)
+  measured max |A^T A - I| over 210 dimensions                        = 3.00584e-07    [<= 2e-6]
+[A02] PASSED (3 checks, 0 failures)
+[A03] AxisMixer: norm preservation with sample-varying D, per layer and full
+  measured max relative squared-norm error, full mixer                = 3.5668e-07     [<= 1e-5]
+  measured max relative squared-norm error, single layer              = 1.47416e-07    [<= 1e-5]
+[A03] PASSED (2 checks, 0 failures)
+[A04] Reachability: only 2/4/8 lines excited at D=1/2/3, all 16 at D=4
+  measured D=1.000000 max energy of unreachable lines                 = 0              [<= 1e-12 (exact 0 expected)]
+  measured D=1.000000 min energy of reachable lines                   = 8.41177e-08    [> 0]
+  measured D=1.500000 max energy of unreachable lines                 = 0              [<= 1e-12 (exact 0 expected)]
+  measured D=1.500000 min energy of reachable lines                   = 2.92337e-08    [> 0]
+  measured D=2.000000 max energy of unreachable lines                 = 0              [<= 1e-12 (exact 0 expected)]
+  measured D=2.000000 min energy of reachable lines                   = 4.13999e-08    [> 0]
+  measured D=2.500000 max energy of unreachable lines                 = 0              [<= 1e-12 (exact 0 expected)]
+  measured D=2.500000 min energy of reachable lines                   = 1.55121e-08    [> 0]
+  measured D=3.000000 max energy of unreachable lines                 = 0              [<= 1e-12 (exact 0 expected)]
+  measured D=3.000000 min energy of reachable lines                   = 1.90879e-08    [> 0]
+  measured D=3.200000 max energy of unreachable lines                 = 0              [<= 1e-12 (exact 0 expected)]
+  measured D=3.200000 min energy of reachable lines                   = 8.25587e-09    [> 0]
+  measured D=4.000000 max energy of unreachable lines                 = 0              [<= 1e-12 (exact 0 expected)]
+  measured D=4.000000 min energy of reachable lines                   = 9.48198e-09    [> 0]
+[A04] PASSED (14 checks, 0 failures)
+[A05] AllpassLattice: static response equals (a+z^-m)/(1+a z^-m), |H| error <= 0.1 dB
+  measured max |20 log10 |H|| over 50 Hz..0.45 fs                     = 7.16446e-07    [<= 0.1 dB]
+  measured max |H - H_ref| (complex)                                  = 9.4301e-08     [<= 1e-4]
+[A05] PASSED (2 checks, 0 failures)
+[A06] AllpassLattice: energy identity with time-varying coefficient
+  measured max relative |x^2+s^2 - y^2-s'^2|                          = 2.70833e-07    [<= 1e-5]
+[A06] PASSED (1 checks, 0 failures)
+[A07] Allpass dispersion: group delay matches formula; negative a delays LF more than HF
+  measured max relative group-delay error vs formula                  = 1.17183e-06    [<= 1e-3]
+  measured 4-stage cascade @100% group delay at 100 Hz [ms]           = 0.843753       [info]
+  measured 4-stage cascade @100% group delay at 8 kHz [ms]            = 0.0461346      [info]
+[A07] PASSED (7 checks, 0 failures)
+[A08] LoopDamping: |H| <= g, DC gain = g, more damping -> lower HF gain
+  measured damping 0% max |H|                                         = 0.9            [<= g=0.9 + 1e-5]
+  measured damping 0% |H(10 kHz)|                                     = 0.9            [decreasing]
+  measured damping 35% max |H|                                        = 0.9            [<= g=0.9 + 1e-5]
+  measured damping 35% |H(10 kHz)|                                    = 0.695995       [decreasing]
+  measured damping 70% max |H|                                        = 0.9            [<= g=0.9 + 1e-5]
+  measured damping 70% |H(10 kHz)|                                    = 0.385618       [decreasing]
+  measured damping 100% max |H|                                       = 0.9            [<= g=0.9 + 1e-5]
+  measured damping 100% |H(10 kHz)|                                   = 0.115276       [decreasing]
+[A08] PASSED (11 checks, 0 failures)
+[A09] StereoProjection: normalised, cM.cS = 0, W weights vanish for D <= 3
+  measured max |norm^2 - 1|                                           = 1.17199e-07    [<= 1e-6]
+  measured max |cM . cS|                                              = 0              [<= 1e-6]
+[A09] PASSED (770 checks, 0 failures)
+[A10] Parameter sanitation and smoothing: NaN/Inf/range, exact endpoints, callback independence
+  measured max |diff| 1 call vs 48000 calls                           = 0              [== 0]
+[A10] PASSED (101 checks, 0 failures)
+[A11] Lossless diagnostic FDN: energy drift <= 0.5 % over 5 s at 48 kHz
+  measured stride 1 static D=4 relative energy drift                  = 3.64927e-06    [<= 0.005]
+  measured stride 1 varying D relative energy drift                   = 1.13094e-06    [<= 0.005]
+  measured stride 2 static D=4 relative energy drift                  = 3.64061e-06    [<= 0.005]
+  measured stride 2 varying D relative energy drift                   = 1.05673e-06    [<= 0.005]
+[A11] PASSED (4 checks, 0 failures)
+[A12] No heap allocation in process()/setParameters(), incl. retune and automation
+  measured heap allocations during 600 automated blocks               = 0              [== 0]
+  measured full retunes started                                       = 42             [> 0 (retune path exercised)]
+[A12] PASSED (2 checks, 0 failures)
+[B01] Silence after reset is exactly zero; extreme valid parameters stay finite
+  measured max peak over 40 extreme corner settings (0.25 peak noise in) = 2.97321        [finite, info]
+[B01] PASSED (3 checks, 0 failures)
+[B02] Deterministic renders are bit-identical
+[B02] PASSED (1 checks, 0 failures)
+[B03] Block-size invariance (fixed params and sample-indexed automation) <= 1e-5
+  measured fixed max |diff| vs block=1                                = 0              [<= 1e-5]
+  measured automated max |diff| vs block=1                            = 0              [<= 1e-5]
+[B03] PASSED (2 checks, 0 failures)
+[B04] In-place, mono/dual-mono/antiphase, zero-size and oversize blocks, illegal input
+[B04] PASSED (7 checks, 0 failures)
+[B05] Dry endpoint exact, wet endpoint has no dry feed-through, width 0 -> L == R
+  measured mix=0 max |out - in|                                       = 0              [<= 1e-6]
+  measured mix 35->0 after 100 ms max |out - in|                      = 0              [<= 1e-6]
+  measured mix=100 max |out| before first loop delay (1118 samples)   = 0              [== 0]
+[B05] PASSED (5 checks, 0 failures)
+[B06] Reset/prepare to a new sample rate: no stale samples; invalid specs rejected
+[B06] PASSED (11 checks, 0 failures)
+[B07] 120 s extreme automation stress at 48 kHz (impulses, noise, sine)
+  measured allocations incl. prepare() and output buffers of the render helper = 45             [info; process() itself is covered by A12 (== 0)]
+  measured stress: peak |out|                                         = 0.256759       [< 2.0 (input peak 0.31)]
+  measured stress: max |y[n]-y[n-1]|                                  = 0.258768       [info]
+  measured control: max |y[n]-y[n-1]|                                 = 0.190802       [info]
+  measured full retunes                                               = 393            [info]
+  measured in-place W re-initialisations                              = 0              [info]
+[B07] PASSED (4 checks, 0 failures)
+[B08] W isolation: W Size/Motion inert at D <= 3; W Motion changes output only at D > 3
+  measured D=1.000000 static: max |diff| across W Size/Motion         = 0              [<= 1e-6]
+  measured D=1.000000 live wSize automation max |diff|                = 0              [<= 1e-6]
+  measured D=2.000000 static: max |diff| across W Size/Motion         = 0              [<= 1e-6]
+  measured D=2.000000 live wSize automation max |diff|                = 0              [<= 1e-6]
+  measured D=2.600000 static: max |diff| across W Size/Motion         = 0              [<= 1e-6]
+  measured D=2.600000 live wSize automation max |diff|                = 0              [<= 1e-6]
+  measured D=3.000000 static: max |diff| across W Size/Motion         = 0              [<= 1e-6]
+  measured D=3.000000 live wSize automation max |diff|                = 0              [<= 1e-6]
+  measured D=4 W Motion 0 vs 100 output max |diff|                    = 0.0452672      [> 1e-4]
+[B08] PASSED (18 checks, 0 failures)
+[B09] Shrink 4 -> 1 and expand 1 -> 4 under sustained sound: no bursts, stale energy decays
+  measured steady-state max 10 ms RMS                                 = 0.01907        [info]
+  measured max 10 ms RMS within 1 s after a dimension switch          = 0.0187038      [<= 2 x steady (+6 dB)]
+  measured energy in isolated lines 15 s after final shrink           = 4.96496e-24    [<= 1e-12 (decayed > 100 dB)]
+[B09] PASSED (3 checks, 0 failures)
+[B10] Sample-rate matrix 44.1/48/96/192 kHz: time scaling of delays, pre-delay, decay
+  measured fs=48000 default first wet arrival [ms]                    = 123.375        [pre-delay + M0 (+ lattice baseline)]
+  measured fs=48000 T20 [s] (target 4 s)                              = 4.00961        [within 10 % of 48 kHz value]
+  measured fs=48000 extreme first wet arrival [ms]                    = 193.208        [pre-delay + M0 (+ lattice baseline)]
+  measured fs=44100 default first wet arrival [ms]                    = 123.401        [pre-delay + M0 (+ lattice baseline)]
+  measured fs=44100 T20 [s] (target 4 s)                              = 4.00905        [within 10 % of 48 kHz value]
+  measured fs=44100 extreme first wet arrival [ms]                    = 193.197        [pre-delay + M0 (+ lattice baseline)]
+  measured fs=96000 default first wet arrival [ms]                    = 123.385        [pre-delay + M0 (+ lattice baseline)]
+  measured fs=96000 T20 [s] (target 4 s)                              = 4.00831        [within 10 % of 48 kHz value]
+  measured fs=96000 extreme first wet arrival [ms]                    = 193.198        [pre-delay + M0 (+ lattice baseline)]
+  measured fs=192000 default first wet arrival [ms]                   = 123.385        [pre-delay + M0 (+ lattice baseline)]
+  measured fs=192000 T20 [s] (target 4 s)                             = 4.00261        [within 10 % of 48 kHz value]
+  measured fs=192000 extreme first wet arrival [ms]                   = 193.198        [pre-delay + M0 (+ lattice baseline)]
+[B10] PASSED (35 checks, 0 failures)
+[C01] Nominal RT60: T20 within +-20 % of the decay target (D >= 2, damping = dispersion = 0)
+  measured D=2 decay=1 s: T20 [s] (r2=0.9996)                         = 1.00124        [target +-20 %]
+  measured D=3 decay=1 s: T20 [s] (r2=0.9997)                         = 1.02048        [target +-20 %]
+  measured D=4 decay=1 s: T20 [s] (r2=0.9992)                         = 0.992117       [target +-20 %]
+  measured D=2 decay=4 s: T20 [s] (r2=0.9999)                         = 3.99976        [target +-20 %]
+  measured D=3 decay=4 s: T20 [s] (r2=0.9999)                         = 4.00961        [target +-20 %]
+  measured D=4 decay=4 s: T20 [s] (r2=0.9999)                         = 4.05339        [target +-20 %]
+  measured D=2 decay=10 s: T20 [s] (r2=1.0000)                        = 10.0002        [target +-20 %]
+  measured D=3 decay=10 s: T20 [s] (r2=0.9999)                        = 10.0019        [target +-20 %]
+  measured D=4 decay=10 s: T20 [s] (r2=0.9999)                        = 10.0178        [target +-20 %]
+[C01] PASSED (18 checks, 0 failures)
+[C02] Damping: HF-band T20 < LF-band T20; stronger damping shortens HF more
+  measured damping 0%: T20 250 Hz [s]                                 = 4.02328        [info]
+  measured damping 0%: T20 4 kHz [s]                                  = 4.00608        [< 250 Hz value if damping > 0]
+  measured damping 35%: T20 250 Hz [s]                                = 3.91288        [info]
+  measured damping 35%: T20 4 kHz [s]                                 = 1.91191        [< 250 Hz value if damping > 0]
+  measured damping 70%: T20 250 Hz [s]                                = 3.64387        [info]
+  measured damping 70%: T20 4 kHz [s]                                 = 0.959117       [< 250 Hz value if damping > 0]
+[C02] PASSED (6 checks, 0 failures)
+[C03] Dispersion changes the time structure, not the energy balance
+  measured relative waveform difference dispersion 0 vs 80 %          = 1.43908        [> 0.5]
+  measured energy change dispersion 80 % vs 0 % [dB]                  = -0.013303      [|x| <= 1.5 dB]
+  measured T20 dispersion 0 % [s]                                     = 3.99976        [info]
+  measured T20 dispersion 80 % [s]                                    = 3.97148        [within 20 % of 4 s]
+[C03] PASSED (3 checks, 0 failures)
+[D01] Maximum decay (60 s) at D=4, 120 s render after bounded input: no runaway
+  measured peak |out| (input: 1 s noise, 0.25 peak)                   = 0.305436       [info: wet gain calibration]
+  measured energy drop 2-12 s -> 50-60 s [dB] (expect ~48 dB for 60 s RT60) = 47.8361        [> 30 dB]
+  measured energy drop 50-60 s -> 110-120 s [dB]                      = 60.1371        [> 30 dB]
+[D01] PASSED (3 checks, 0 failures)
+[D02] Lifecycle: unprepared passthrough, invalid prepare keeps object safe
+[D02] PASSED (8 checks, 0 failures)
+[C04] Stereo: mono input L/R balance within 1.5 dB for D=1..4; width controls side energy
+  measured D=1 diffusion 0%: L/R energy [dB]                          = -1.36796       [|x| <= 1.5 dB (project criterion, see DECISIONS D-07)]
+  measured    late interchannel correlation                           = -0.232563      [info]
+  measured D=1 diffusion 70%: L/R energy [dB]                         = -1.31154       [|x| <= 1.5 dB (project criterion, see DECISIONS D-07)]
+  measured    late interchannel correlation                           = -0.28635       [info]
+  measured D=2 diffusion 0%: L/R energy [dB]                          = -1.29637       [|x| <= 1.5 dB (project criterion, see DECISIONS D-07)]
+  measured    late interchannel correlation                           = -0.20431       [info]
+  measured D=2 diffusion 70%: L/R energy [dB]                         = -1.20553       [|x| <= 1.5 dB (project criterion, see DECISIONS D-07)]
+  measured    late interchannel correlation                           = -0.209941      [info]
+  measured D=3 diffusion 0%: L/R energy [dB]                          = -0.885662      [|x| <= 1.5 dB (project criterion, see DECISIONS D-07)]
+  measured    late interchannel correlation                           = -0.105725      [info]
+  measured D=3 diffusion 70%: L/R energy [dB]                         = -0.844944      [|x| <= 1.5 dB (project criterion, see DECISIONS D-07)]
+  measured    late interchannel correlation                           = -0.0935149     [info]
+  measured D=4 diffusion 0%: L/R energy [dB]                          = -0.287857      [|x| <= 1.5 dB (project criterion, see DECISIONS D-07)]
+  measured    late interchannel correlation                           = -0.092854      [info]
+  measured D=4 diffusion 70%: L/R energy [dB]                         = -0.247753      [|x| <= 1.5 dB (project criterion, see DECISIONS D-07)]
+  measured    late interchannel correlation                           = -0.0864716     [info]
+  measured preset Wire (wet): L/R energy [dB]                         = -1.40885       [|x| <= 1.5 dB]
+  measured preset Folded Spring (wet): L/R energy [dB]                = -1.46022       [|x| <= 1.5 dB]
+  measured preset Silver Plate (wet): L/R energy [dB]                 = -1.04694       [|x| <= 1.5 dB]
+  measured preset Metal Chamber (wet): L/R energy [dB]                = -1.30229       [|x| <= 1.5 dB]
+  measured preset Room (wet): L/R energy [dB]                         = -0.326535      [|x| <= 1.5 dB]
+  measured preset Cathedral (wet): L/R energy [dB]                    = -0.833857      [|x| <= 1.5 dB]
+  measured preset Event Horizon (wet): L/R energy [dB]                = -0.830889      [|x| <= 1.5 dB]
+  measured preset Tesseract Drift (wet): L/R energy [dB]              = -0.799968      [|x| <= 1.5 dB]
+  measured width 0%: late side/mid [dB]                               = -400           [increasing; -inf at 0 %]
+  measured width 50%: late side/mid [dB]                              = -4.50833       [increasing; -inf at 0 %]
+  measured width 100%: late side/mid [dB]                             = 1.51227        [increasing; -inf at 0 %]
+[C04] PASSED (19 checks, 0 failures)
+28/28 tests passed

@@ -1,0 +1,99 @@
+Internal ctest changing into directory: build/plugin
+UpdateCTestConfiguration  from :build/plugin/DartConfiguration.tcl
+UpdateCTestConfiguration  from :build/plugin/DartConfiguration.tcl
+Test project build/plugin
+Constructing a list of tests
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 30
+    Start 30: P01_vst3_host
+
+Test command: build/plugin/src/plugin/hyperspace_plugin_hosttest_artefacts/Release/hyperspace_plugin_hosttest "build/plugin/src/plugin/HyperSpaceReverb_artefacts/Release/VST3/HyperSpace Reverb.vst3"
+Working Directory: build/plugin/src/plugin
+Test timeout computed to be: 600
+[P01] VST3 host test: build/plugin/src/plugin/HyperSpaceReverb_artefacts/Release/VST3/HyperSpace Reverb.vst3
+  ok   scan finds exactly one plugin in the bundle
+  ok   name: HyperSpace Reverb
+  ok   manufacturer: HyperSpace Dev
+  ok   is an effect (not instrument)
+  info uid=VST3-HyperSpace Reverb-1b87f388-5cd6201c category=Fx|Reverb version=1.0.0
+  ok   instantiate ()
+  ok   parameter present: Dimension
+  ok   default of Dimension = 2.50D
+  ok   Dimension automatable
+  ok   parameter present: Size
+  ok   default of Size = 50 %
+  ok   Size automatable
+  ok   parameter present: Decay
+  ok   default of Decay = 4.00 s
+  ok   Decay automatable
+  ok   parameter present: Dispersion
+  ok   default of Dispersion = 20 %
+  ok   Dispersion automatable
+  ok   parameter present: Diffusion
+  ok   default of Diffusion = 70 %
+  ok   Diffusion automatable
+  ok   parameter present: Damping
+  ok   default of Damping = 35 %
+  ok   Damping automatable
+  ok   parameter present: W Size
+  ok   default of W Size = 50 %
+  ok   W Size automatable
+  ok   parameter present: W Motion
+  ok   default of W Motion = 0 %
+  ok   W Motion automatable
+  ok   parameter present: Pre-delay
+  ok   default of Pre-delay = 20.0 ms
+  ok   Pre-delay automatable
+  ok   parameter present: Width
+  ok   default of Width = 100 %
+  ok   Width automatable
+  ok   parameter present: Mix
+  ok   default of Mix = 35 %
+  ok   Mix automatable
+  ok   parameter present: Output
+  ok   default of Output = 0.0 dB
+  ok   Output automatable
+  ok   host bypass parameter exposed
+  ok   tail length >= 120 s: 121.2
+  ok   latency 0 samples
+  ok   factory programs: 9
+  ok   stereo -> stereo layout accepted
+  ok   mono -> stereo layout accepted
+  ok   5.1 input rejected
+  info layout in=2 out=2
+  ok   stereo plugin output == core output (max diff 0)
+  info layout in=1 out=2
+  ok   mono plugin output == core output (max diff 0)
+  ok   mix 0 % == dry (max diff 0)
+  ok   bypass == dry after ramp (max diff 0)
+  ok   bypass ramp has no jump larger than the input range (max step 0.49873)
+  ok   preset applied: Wire
+  ok   preset applied: Folded Spring
+  ok   preset applied: Silver Plate
+  ok   preset applied: Metal Chamber
+  ok   preset applied: Room
+  ok   preset applied: Cathedral
+  ok   preset applied: Event Horizon
+  ok   preset applied: Tesseract Drift
+  ok   preset applied: Init
+  ok   second instance
+  ok   state round-trip restores all parameters
+  ok   restored instance renders identically after reset
+  ok   malformed state ignored
+  ok   40 rapid prepare/release cycles at 44.1-192 kHz, block 64-2048, zero-size blocks: finite output
+  ok   editor created
+  ok   editor created
+  ok   editor created
+[P01] PASSED (70 checks, 0 failures)
+1/1 Test #30: P01_vst3_host ....................   Passed    0.30 sec
+
+The following tests passed:
+	P01_vst3_host
+
+100% tests passed, 0 tests failed out of 1
+
+Total Test time (real) =   0.31 sec

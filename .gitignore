@@ -1,0 +1,11 @@
+build/
+out/
+third_party/JUCE/
+third_party/pluginval/
+measurements/**/*.wav
+*.user
+.vscode/
+.idea/
+third_party/vst3sdk/
+third_party/*.log
+docs/*_raw.png
